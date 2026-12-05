@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airline Tycoon 2 — Operations Manual</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c84b31'/%3E%3Cpath d='M25.2 9.4c.5-.5 1.3-.1 1.1.6l-3.4 13.2c-.2.6-.9.8-1.4.4l-4.5-3.4-2.8 3.6c-.4.5-1.2.2-1.2-.4v-4.5L7.3 15c-.6-.3-.6-1.2 0-1.5l2.7-1.1 5.6 2.2 9.6-5.2z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fbf9f5;
+      --paper-muted: #ebe6dc;
+      --ink: #16181d;
+      --ink-muted: #57585e;
+      --ink-faint: #8a8a8e;
+      --accent: #c84b31;
+      --accent-ink: #ffffff;
+      --accent-tint: rgba(200, 75, 49, 0.09);
+      --border: #dcd5c7;
+      --border-strong: #c2b8a5;
+      --shadow: 0 2px 10px rgba(22, 24, 29, 0.04);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111317;
+      --paper: #181b20;
+      --paper-muted: #21252c;
+      --ink: #eceae4;
+      --ink-muted: #9b9ea6;
+      --ink-faint: #676a73;
+      --accent: #e86f52;
+      --accent-ink: #111317;
+      --accent-tint: rgba(232, 111, 82, 0.12);
+      --border: #2a2e37;
+      --border-strong: #3d4350;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink);
+      background: var(--bg);
+      transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 3rem;
+      padding: 0 2rem;
+    }
+
+    /* Sidebar */
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      padding-right: 1.5rem;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(200, 75, 49, 0.25);
+      transition: transform 0.35s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .brand-mark:hover .brand-badge {
+      transform: rotate(-8deg) scale(1.05);
+    }
+
+    .brand-badge svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .doc-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+
+    .theme-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 0.32rem 0.65rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn:active {
+      transform: translateY(0);
+    }
+
+    .toc-wrap {
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 0.35rem;
+    }
+
+    .toc-wrap::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .toc-wrap::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .toc li {
+      margin-bottom: 0.12rem;
+    }
+
+    .toc a {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      align-items: baseline;
+      padding: 0.42rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+      background: var(--paper-muted);
+      transform: translateX(3px);
+    }
+
+    .toc a.active {
+      color: var(--accent);
+      background: var(--accent-tint);
+      font-weight: 600;
+    }
+
+    .toc a.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: indicatorPop 0.25s var(--ease-out);
+    }
+
+    @keyframes indicatorPop {
+      from { transform: scaleY(0.2); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    .toc-idx {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      transition: color 0.2s ease;
+    }
+
+    .toc a.active .toc-idx {
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    main {
+      padding: 2.5rem 0 6rem;
+      max-width: 780px;
+    }
+
+    /* Editorial Header */
+    .masthead {
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid var(--ink);
+      animation: mastheadEnter 0.7s var(--ease-out) both;
+    }
+
+    @keyframes mastheadEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .masthead-tag {
+      color: var(--accent);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s var(--ease-out), border-color 0.25s ease;
+    }
+
+    .masthead:hover .hero-emblem {
+      transform: translate(3px, -3px) rotate(-4deg);
+      border-color: var(--accent);
+    }
+
+    .hero-emblem svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .masthead h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.9rem 0;
+    }
+
+    .masthead p {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 1.5rem;
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.55s var(--ease-out),
+        transform 0.55s var(--ease-out),
+        border-color 0.3s ease;
+    }
+
+    section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .sec-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    section.current-section .sec-num {
+      color: var(--accent-ink);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 1.65rem 0 0.5rem 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 0.9rem 0;
+    }
+
+    ul, ol {
+      padding-left: 1.3rem;
+      margin: 0.4rem 0 1.1rem 0;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    li::marker {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Callout */
+    .note-box {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      margin: 1.25rem 0 0.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .note-box:hover {
+      transform: translateX(3px);
+    }
+
+    /* Tables */
+    .table-frame {
+      overflow-x: auto;
+      margin: 1.1rem 0 1.35rem;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.95rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--paper-muted);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: var(--accent-tint);
+    }
+
+    kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      background: var(--paper-muted);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 0.1rem 0.42rem;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 1.25rem;
+      }
+
+      aside {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: auto;
+        background: var(--bg);
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0.85rem 0;
+      }
+
+      .brand-bar {
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .toc {
+        display: flex;
+        gap: 0.35rem;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+      }
+
+      .toc a {
+        display: inline-flex;
+        gap: 0.4rem;
+        white-space: nowrap;
+        padding: 0.35rem 0.65rem;
+      }
+
+      .toc a:hover {
+        transform: none;
+      }
+
+      .toc a.active::before {
+        top: auto;
+        bottom: 0;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        height: 2px;
+      }
+
+      main {
+        padding: 1.75rem 0 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="shell">
+    <aside aria-label="Contents">
+      <div class="brand-bar">
+        <a href="#" class="brand-mark" aria-label="Airline Tycoon 2 Home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.75" />
+              <path d="M18.8 6.8c.4-.4 1-.1.9.4l-2.6 10.1c-.1.5-.7.6-1.1.3l-3.4-2.6-2.1 2.7c-.3.4-.9.1-.9-.3v-3.4L5.6 11.1c-.5-.2-.5-.9 0-1.1l2-.8 4.2 1.6 7-4z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-stack">
+            <span class="brand-name">AT2 MANUAL</span>
+            <span class="doc-code">19 Sections</span>
+          </span>
+        </a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+          <span id="themeDot">●</span>
+          <span id="themeText">Dark</span>
+        </button>
+      </div>
+      <div class="toc-wrap" id="tocWrap">
+        <ul class="toc" id="tocList">
+          <li><a href="#getting-started"><span class="toc-idx">01</span><span>Getting started</span></a></li>
+          <li><a href="#game-modes"><span class="toc-idx">02</span><span>Game modes</span></a></li>
+          <li><a href="#screen-and-controls"><span class="toc-idx">03</span><span>The screen and controls</span></a></li>
+          <li><a href="#first-hour"><span class="toc-idx">04</span><span>Your first hour</span></a></li>
+          <li><a href="#airline"><span class="toc-idx">05</span><span>Airline</span></a></li>
+          <li><a href="#fleet"><span class="toc-idx">06</span><span>Fleet</span></a></li>
+          <li><a href="#people"><span class="toc-idx">07</span><span>People</span></a></li>
+          <li><a href="#passengers"><span class="toc-idx">08</span><span>Passengers</span></a></li>
+          <li><a href="#network"><span class="toc-idx">09</span><span>Network</span></a></li>
+          <li><a href="#operations"><span class="toc-idx">10</span><span>Operations</span></a></li>
+          <li><a href="#business"><span class="toc-idx">11</span><span>Business</span></a></li>
+          <li><a href="#system"><span class="toc-idx">12</span><span>System</span></a></li>
+          <li><a href="#weather"><span class="toc-idx">13</span><span>Weather</span></a></li>
+          <li><a href="#scenarios-and-medals"><span class="toc-idx">14</span><span>Scenarios and medals</span></a></li>
+          <li><a href="#saving-and-devices"><span class="toc-idx">15</span><span>Saving and devices</span></a></li>
+          <li><a href="#strategy-tips"><span class="toc-idx">16</span><span>Strategy tips</span></a></li>
+          <li><a href="#faq"><span class="toc-idx">17</span><span>FAQ and troubleshooting</span></a></li>
+          <li><a href="#glossary"><span class="toc-idx">18</span><span>Glossary</span></a></li>
+          <li><a href="#real-vs-simulated"><span class="toc-idx">19</span><span>Real vs. simulated</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <header class="masthead">
+        <div class="masthead-top">
+          <div class="masthead-meta">
+            <span class="masthead-tag">Operations Manual</span>
+            <span>321 Airports</span>
+            <span>134 Aircraft</span>
+            <span>107 Rivals</span>
+          </div>
+          <div class="hero-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.45" />
+              <ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+              <path d="M18.8 6.8c.4-.4 1-.1.9.4l-2.6 10.1c-.1.5-.7.6-1.1.3l-3.4-2.6-2.1 2.7c-.3.4-.9.1-.9-.3v-3.4L5.6 11.1c-.5-.2-.5-.9 0-1.1l2-.8 4.2 1.6 7-4z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <h1>Airline Tycoon 2: The Complete Guide</h1>
+        <p>Everything you need to know to build an airline from one small plane into a global giant.</p>
+      </header>
+
+      <section id="getting-started">
+        <div class="sec-header">
+          <span class="sec-num">01</span>
+          <h2>Getting started</h2>
+        </div>
+        <p>Airline Tycoon 2 is an airline management game with an optional hands-on flight simulator. You buy aircraft, hire pilots and crew, open routes between real airports, set fares, and make business decisions. Your aircraft then fly their schedules on their own, and every flight earns money and costs money.</p>
+
+        <h3>The core loop</h3>
+        <ol>
+          <li>Buy (or lease) an aircraft.</li>
+          <li>Hire a pilot who is rated to fly it.</li>
+          <li>Create a route between two airports.</li>
+          <li>The aircraft flies the route automatically.</li>
+          <li>Use the profit (and loans) to grow.</li>
+        </ol>
+
+        <p><strong>Your starting point.</strong> In Career Mode you begin with one Cessna 208B Grand Caravan, a pilot already assigned to it, your starting money and your home airport. The game opens with a short tutorial you can follow or skip.</p>
+        <p><strong>The world.</strong> There are 321 real airports, 134 real aircraft types and 107 real-world rival airlines.</p>
+      </section>
+
+      <section id="game-modes">
+        <div class="sec-header">
+          <span class="sec-num">02</span>
+          <h2>Game modes</h2>
+        </div>
+
+        <h3>Career Mode</h3>
+        <p>The classic tycoon challenge. Money is limited and you must earn your growth.</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Difficulty</th>
+                <th>Default starting cash</th>
+                <th>What changes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Easy</td>
+                <td>$750,000</td>
+                <td>Lower costs, higher demand, weaker rivals, milder events</td>
+              </tr>
+              <tr>
+                <td>Normal</td>
+                <td>$500,000</td>
+                <td>Balanced</td>
+              </tr>
+              <tr>
+                <td>Hard</td>
+                <td>$350,000</td>
+                <td>Higher costs, lower demand, stronger rivals, harsher events</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>You can choose to start with more money, up to $8,000,000, when you create your airline.</li>
+          <li>Bigger aircraft unlock as your company level rises. You earn experience (XP) from the passengers and cargo you carry.</li>
+          <li>Some executives unlock at company levels 1 to 4.</li>
+          <li><strong>Bankruptcy:</strong> if your cash stays below zero for 14 days in a row, the game is over.</li>
+          <li>Very large purchases and acquisitions may need board approval. See Executive Management.</li>
+        </ul>
+
+        <h3>Sandbox Mode</h3>
+        <p>Build freely without money worries.</p>
+        <ul>
+          <li>Money is unlimited, shown as ∞ Unlimited. It never runs out and purchases are never blocked.</li>
+          <li>All aircraft, airports, research and customization are unlocked.</li>
+          <li>Every transaction is still recorded, so your reports still make sense.</li>
+          <li>You can change the world's rules in Settings: event frequency, slot rules, number of rival airlines and more. You can also trigger world events on purpose.</li>
+        </ul>
+
+        <h3>Scenarios</h3>
+        <p>17 set challenges with goals, a time limit and medals. See Scenarios and medals.</p>
+        <p>Career and Sandbox have separate save slots and separate settings. They never overwrite each other.</p>
+      </section>
+
+      <section id="screen-and-controls">
+        <div class="sec-header">
+          <span class="sec-num">03</span>
+          <h2>The screen and controls</h2>
+        </div>
+
+        <h3>Layout</h3>
+        <ul>
+          <li><strong>Top bar:</strong> date and time (UTC), cash and today's net change, passengers today, reputation (out of 100), and how many of your aircraft are in the air. It also has the time controls and a settings button.</li>
+          <li><strong>Sidebar (left):</strong> every section of the game, grouped into Airline, Fleet, People, Passengers, Network, Operations, Business and System. Collapse it with the button at the top to get more room. On phones, tap Menu in the bottom bar.</li>
+          <li><strong>Tooltips:</strong> hover over (or tap) underlined terms and table headings to see what they mean.</li>
+          <li><strong>Notifications:</strong> pop up at the side. Click one to jump to the problem.</li>
+        </ul>
+
+        <h3>Time speeds</h3>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Speed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pause</td>
+                <td>Time stops</td>
+              </tr>
+              <tr>
+                <td>Speed 1</td>
+                <td>5 game minutes per second</td>
+              </tr>
+              <tr>
+                <td>Speed 2</td>
+                <td>30 game minutes per second</td>
+              </tr>
+              <tr>
+                <td>Speed 3</td>
+                <td>2 game hours per second</td>
+              </tr>
+              <tr>
+                <td>Speed 4</td>
+                <td>8 game hours per second</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Keyboard:</strong> <kbd>Space</kbd> pauses, keys <kbd>1</kbd> to <kbd>4</kbd> set the speed.</p>
+        <p>Some things pause the game automatically, such as a PR crisis that needs your answer. You can turn that off in Settings.</p>
+      </section>
+
+      <section id="first-hour">
+        <div class="sec-header">
+          <span class="sec-num">04</span>
+          <h2>Your first hour: a step-by-step plan</h2>
+        </div>
+        <ol>
+          <li>Look at the Overview. It shows your cash, your airline's position and a live globe.</li>
+          <li>Create your first route. Go to Network → Routes → Create route. The assistant suggests good destinations from your home airport. Pick one within the Caravan's range, select the Caravan and confirm.</li>
+          <li>Set the speed to 2 or 3 and watch your first flights. Open a flight report in Finance to see exactly what it earned and spent.</li>
+          <li>Add frequency. If the route is full (high load factor), raise its flights per day or fares.</li>
+          <li>Hire a reserve pilot. Each pilot can fly about 60 hours per 7 days. A spare pilot covers flights when your main pilot hits the limit.</li>
+          <li>Buy a second aircraft once you have a safe cash cushion. Check the Marketplace for planes your level allows. Leasing is cheaper up front.</li>
+          <li>Keep an eye on maintenance. Worn aircraft cause delays and cost more. Schedule checks before condition gets low.</li>
+          <li>Try Auto routes on the Routes page if you want suggestions. You can pick a plan (Most profit, Grow my network, Play it safe) and review everything before it applies. It can be undone.</li>
+        </ol>
+        <div class="note-box">
+          <strong>Golden rule:</strong> never spend all your cash. Bills (salaries, maintenance, fuel, loan payments) keep coming every day.
+        </div>
+      </section>
+
+      <section id="airline">
+        <div class="sec-header">
+          <span class="sec-num">05</span>
+          <h2>Airline</h2>
+        </div>
+
+        <h3>Overview (the dashboard)</h3>
+        <p>Your command center.</p>
+        <ul>
+          <li><strong>Airline card:</strong> your rank among rivals by daily passengers, your market share, key stats and a profit trend.</li>
+          <li><strong>Live globe</strong> in the center showing your routes and flights. Tap a flight or airport for details. "Open World Globe" opens the full map.</li>
+          <li><strong>Flight panel:</strong> details of the selected flight or airport, or the next departures.</li>
+          <li>Financial overview, global market share, top routes, and operations (on-time rate, delays, cancellations, alerts).</li>
+          <li><strong>News ticker:</strong> a simulated news feed about your airline and the industry.</li>
+          <li><strong>Airline desk:</strong> recommendations, live flights, level and achievements, marketing and recent notifications.</li>
+          <li>If you are playing a scenario, its goals, deadline and medal progress appear here.</li>
+        </ul>
+
+        <h3>Executive Management</h3>
+        <p>Senior staff who run parts of your airline automatically. One person per position.</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>What they do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chief Operating Officer (COO)</td>
+                <td>Assigns pilots, rests tired crews, accepts charter flights</td>
+              </tr>
+              <tr>
+                <td>Chief Financial Officer (CFO)</td>
+                <td>Repays loans early, can take an emergency loan</td>
+              </tr>
+              <tr>
+                <td>Head of HR</td>
+                <td>Keeps every team staffed, recruits pilots and reserves</td>
+              </tr>
+              <tr>
+                <td>Director of Maintenance</td>
+                <td>Books checks, overhauls and repairs within a monthly budget</td>
+              </tr>
+              <tr>
+                <td>Chief Pilot</td>
+                <td>Books type ratings and skill training</td>
+              </tr>
+              <tr>
+                <td>Revenue Manager</td>
+                <td>Raises fares on full routes, lowers them on empty ones</td>
+              </tr>
+              <tr>
+                <td>Network Planner</td>
+                <td>Opens routes for idle aircraft, can close loss-makers</td>
+              </tr>
+              <tr>
+                <td>Marketing Director</td>
+                <td>Sets the marketing budget as a share of revenue</td>
+              </tr>
+              <tr>
+                <td>Fleet Manager</td>
+                <td>Buys more of your best earner, retires worn-out aircraft</td>
+              </tr>
+              <tr>
+                <td>Chief Commercial Officer (CCO)</td>
+                <td>Manages loyalty and partners</td>
+              </tr>
+              <tr>
+                <td>Head of Cargo</td>
+                <td>Accepts cargo shipments and contracts</td>
+              </tr>
+              <tr>
+                <td>Head of Customer Experience</td>
+                <td>Fixes weak parts of the passenger journey, books cabin refreshes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>How hiring works:</strong></p>
+        <ul>
+          <li>Candidates apply every week. You can also pay a search firm for three candidates rated 3 stars or higher.</li>
+          <li>Each executive has a star rating, a trait, experience, a salary and morale.</li>
+          <li>Hiring costs two months' salary (less with a Head of HR). Dismissing costs three months' severance.</li>
+          <li>Executives act once per game day and use the same prices and rules you do. Everything they do appears in their Activity tab and in Finance.</li>
+          <li>They also give passive bonuses, such as cheaper maintenance or lower interest. Better stars mean bigger bonuses. Low morale reduces them.</li>
+          <li>Underpaid executives lose morale and may resign. Turn on automatic raises to avoid this.</li>
+        </ul>
+
+        <p><strong>Strategy.</strong> Choose one company strategy: Low-cost, Premium international, Regional, Cargo-focused, Leisure or Hybrid. It changes your costs, demand and service standards, and guides your executives. Changing strategy costs money, and costs double if you change again within 90 days.</p>
+        <p><strong>Board of directors.</strong> An invented board judges you on the company objectives you set (for example fleet size or profit by a deadline). Its confidence decides whether very large purchases and acquisitions are approved in Career mode. If the board refuses, improve your results or try a smaller purchase.</p>
+        <p><strong>Departments and scorecard.</strong> Every department gets a score. The company scorecard covers finances, reliability, satisfaction, staff, market share, brand, environment (CO₂ per passenger-km) and expansion.</p>
+
+        <h3>Campaigns &amp; Challenges</h3>
+        <p>Shows every scenario, your medals, your history, best scores and campaign rewards. See Scenarios and medals.</p>
+      </section>
+
+      <section id="fleet">
+        <div class="sec-header">
+          <span class="sec-num">06</span>
+          <h2>Fleet</h2>
+        </div>
+
+        <h3>Fleet</h3>
+        <ul>
+          <li>A list of every aircraft you own or lease.</li>
+          <li>Shows registration, name, livery, condition, fuel, location, route, pilot, status and profit.</li>
+          <li>Search, filter and use bulk actions: assign routes, schedule maintenance, change liveries, refuel.</li>
+          <li>Open any aircraft for its full profile, finance history and quick actions.</li>
+          <li><strong>Aircraft statuses:</strong> available, scheduled, flying, assigned (on a route, waiting), maintenance, grounded and unassigned.</li>
+        </ul>
+
+        <h3>Aircraft Marketplace</h3>
+        <ul>
+          <li>Buy from 134 real aircraft by Airbus, Boeing, Embraer, ATR, Bombardier, De Havilland Canada, Cessna, Gulfstream, Dassault, Pilatus, Lockheed Martin, McDonnell Douglas, Tupolev, Antonov, COMAC, Saab and more.</li>
+          <li>Aircraft are grouped into seven progression levels, from small propeller planes to the largest jets.</li>
+          <li>Filter by maker, category, level, price, seats, range, fuel efficiency, operating cost and production status. Sort by price, age, range, capacity or efficiency.</li>
+          <li>Star favorites, build a shortlist and compare up to three aircraft side by side.</li>
+          <li>Out-of-production aircraft are sold used, at lower prices.</li>
+          <li>Operational range already includes fuel reserves. You can never fly a route longer than this.</li>
+          <li>Every purchase shows a confirmation with the price and your balance after. You are only charged when you confirm.</li>
+          <li>During certain world events, deliveries can arrive late.</li>
+        </ul>
+
+        <h3>Leasing &amp; Financing</h3>
+        <p>Lease instead of buying, and manage loans and credit.</p>
+        <ul>
+          <li><strong>Dry lease:</strong> you get the aircraft only. You provide crew and maintenance. 1 to 12 years.</li>
+          <li><strong>Wet lease:</strong> the lessor provides crew, maintenance and insurance. 1 to 12 months. Good for a quick boost.</li>
+          <li>Every lease shows the monthly payment, deposit, length, who does maintenance, the required return condition and the cost of ending early. You can:
+            <ul>
+              <li>Renew a lease when it ends.</li>
+              <li>Buy out the aircraft.</li>
+              <li>Return it. If it is below the return condition, the lessor bills you for repairs.</li>
+              <li>Terminate early, for a fee.</li>
+            </ul>
+          </li>
+          <li>Leased aircraft can't be sold and don't count as your assets, but their payments count as obligations. If you miss three payments, the aircraft is repossessed.</li>
+          <li><strong>Credit rating.</strong> Your score runs from 300 to 850, with grades AAA down to D. Profit, cash and low debt raise it. Missed payments lower it. A better rating means lower interest, smaller deposits and cheaper leases. In Sandbox it is always 850.</li>
+          <li><strong>Loans.</strong> Apply for a loan and the bank will approve it, offer less, or refuse, depending on your credit. The financing dashboard sums up your debt, monthly payments, interest, available credit, lease obligations, total liabilities and company value.</li>
+        </ul>
+
+        <h3>Aircraft Showroom</h3>
+        <ul>
+          <li>An interactive 3D viewer for every aircraft.</li>
+          <li>Drag to rotate, scroll or pinch to zoom.</li>
+          <li>Camera buttons: 3/4, front, rear, left, right, top, bottom, cockpit, wings, engines, gear.</li>
+          <li>Tap a part (engines, wings, tail, gear, cockpit and so on) to read about it.</li>
+          <li>Cabin view shows the seat layout in 3D.</li>
+          <li>Compare mode puts aircraft side by side at true relative size.</li>
+          <li>Options for auto-rotate, landing gear and spinning engines.</li>
+        </ul>
+
+        <h3>Customization (Studio)</h3>
+        <p>Design your liveries and cabins.</p>
+        <ul>
+          <li><strong>Parts:</strong> tap any part (fuselage, tail, wings, engines, winglets, doors and more) and give it a colour and finish: gloss, matte, metallic, satin, polished or carbon.</li>
+          <li><strong>Schemes:</strong> solid, two-tone, three-tone, gradient, stripes, cheatline, geometric, retro and swoosh. There are also special and limited liveries.</li>
+          <li><strong>Branding:</strong> tail artwork, airline name (font, position, size), logo placement, slogan, registration and custom decals on any side.</li>
+          <li><strong>Tools:</strong> undo and redo, reset single parts, restore house or manufacturer livery, save named designs, copy designs to other aircraft, apply a design to the whole fleet, and import or export designs as files.</li>
+          <li>Repainting an aircraft costs money in Career.</li>
+          <li><strong>Interior tab:</strong> seats per class, seat colours and materials, lighting, floor, walls, ceiling and cabin branding.</li>
+          <li><strong>Airline branding:</strong> change your name, code, colours, slogan and logo any time. Choose from 120 logos in 11 categories, or design your own in the logo editor.</li>
+        </ul>
+
+        <h3>Hangar</h3>
+        <p>A 3D view of your aircraft parked at gates, taxiing, pushing back, and under maintenance in the hangar at each airport.</p>
+      </section>
+
+      <section id="people">
+        <div class="sec-header">
+          <span class="sec-num">07</span>
+          <h2>People</h2>
+        </div>
+
+        <h3>Pilots</h3>
+        <p>Every pilot has:</p>
+        <ul>
+          <li>A rating (1 to 5 stars), rank, nationality, experience, flight hours, salary and specialization.</li>
+          <li>A type rating: the highest aircraft level they may fly.</li>
+          <li>Six skills: fuel efficiency, passenger satisfaction, reliability, landing, weather handling and flight efficiency. These really change fuel burn, satisfaction, weather delays, landing wear and efficiency.</li>
+        </ul>
+        <p><strong>Duty limits.</strong> Each pilot may fly about 60 hours per rolling 7 days. Unassigned pilots act as reserves and step in automatically when someone hits the limit. Hire reserves for busy schedules.</p>
+        <p><strong>Actions:</strong> hire, train for higher type ratings or skills, promote (needs flight hours), rest, change salary or dismiss (severance applies).</p>
+
+        <h3>Employees</h3>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>What it affects</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cabin crew</td>
+                <td>Needed on aircraft with more than 19 seats. Affects satisfaction.</td>
+              </tr>
+              <tr>
+                <td>Ground crew</td>
+                <td>Turnaround speed</td>
+              </tr>
+              <tr>
+                <td>Mechanics</td>
+                <td>Aircraft wear and maintenance speed</td>
+              </tr>
+              <tr>
+                <td>Office staff</td>
+                <td>Shortages raise admin costs</td>
+              </tr>
+              <tr>
+                <td>Sales &amp; marketing</td>
+                <td>Reputation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Cabin crew &amp; union tab.</strong> Crew morale depends on pay compared with the market, staffing levels, training, bonuses and your public image. Happy, well-trained crew raise satisfaction on every flight. An unhappy union may demand a raise. You can accept, counter-offer or refuse. Refusing often leads to a strike that cancels many flights for a few days until you settle.</p>
+      </section>
+
+      <section id="passengers">
+        <div class="sec-header">
+          <span class="sec-num">08</span>
+          <h2>Passengers</h2>
+        </div>
+
+        <h3>Passenger Experience</h3>
+        <p>Follows the whole trip in 11 steps: check-in, security and waiting, boarding, baggage, seat comfort, cleanliness, food, entertainment, Wi-Fi, punctuality and customer service. Each step is scored on every flight. Together they make your experience score, which drives satisfaction, reviews, complaints and how many passengers come back.</p>
+        <p>Four cabin classes: Economy, Premium Economy, Business and First.</p>
+        <p><strong>Per aircraft you set:</strong></p>
+        <ul>
+          <li>Seats per class and seat pitch. More legroom means fewer seats.</li>
+          <li>Entertainment: none, streaming, seatback or premium seatback.</li>
+          <li>Wi-Fi level, mood lighting and seat material.</li>
+        </ul>
+        <p><strong>Airline-wide you set:</strong></p>
+        <ul>
+          <li>Meals per class.</li>
+          <li>Service level. This decides how many cabin crew you need.</li>
+          <li>Cleaning standard. This changes turnaround time.</li>
+          <li>Check-in, boarding method and baggage handling.</li>
+          <li>Wi-Fi plan: paid, free for premium, or free for everyone.</li>
+        </ul>
+        <p>Every choice changes capacity, costs, the fares people accept, and satisfaction. The Compare tab shows simulated service scores for rival airlines.</p>
+
+        <h3>Loyalty Program</h3>
+        <p>Launch and name your own frequent-flyer programme.</p>
+        <ul>
+          <li><strong>Earning:</strong> members earn points on every flight. Longer flights earn more. Premium cabins multiply points: Premium Economy 1.5×, Business 2.5×, First 3.5×.</li>
+          <li><strong>Tiers:</strong> Member, Silver, Gold, Platinum and Elite. You set the thresholds.</li>
+          <li><strong>Spending:</strong> members redeem points for fare discounts, upgrades and reward seats.</li>
+          <li><strong>Perks you can switch on:</strong> priority boarding, extra baggage, fast check-in, lounges, seat upgrades and bonus mileage.</li>
+          <li><strong>Why it matters:</strong> members choose your flights more often, which raises demand on every route. Members who have good trips keep coming back.</li>
+          <li><strong>Costs and income:</strong> points and perks cost money. A credit card partner and hotel partners pay you for points.</li>
+          <li>Rival airlines run their own simulated programmes. Strong ones hold on to their passengers.</li>
+          <li>See members, points earned and redeemed, monthly statements, sample member profiles and your ranking.</li>
+        </ul>
+
+        <h3>Passenger reviews</h3>
+        <p>After some flights a passenger writes a short review. The reviewers are invented, but what they write is about that real flight: delays, comfort, fares, crew mood, food, lounges, loyalty perks, worn cabins, even your own Pilot Mode landings. The page sums up what people like and dislike, with a shortcut to fix each problem.</p>
+      </section>
+
+      <section id="network">
+        <div class="sec-header">
+          <span class="sec-num">09</span>
+          <h2>Network</h2>
+        </div>
+
+        <h3>Routes</h3>
+        <p>Create routes between any two of the 321 airports.</p>
+        <p><strong>The route wizard:</strong></p>
+        <ul>
+          <li>Draws the route on a globe and shows the great-circle distance and flight time.</li>
+          <li>Checks aircraft range (with reserves) and runway length at both ends. Incompatible aircraft can't be assigned.</li>
+          <li>Estimates demand, competition, your market share, revenue, every cost and profit before you confirm.</li>
+          <li>If a busy airport needs slots you don't have, it offers to buy them.</li>
+        </ul>
+        <p><strong>Route settings:</strong></p>
+        <ul>
+          <li>Frequency (flights per day each way), first departure time, operating days.</li>
+          <li>Fares for Economy, Premium Economy, Business and First.</li>
+          <li>Assign several aircraft for more frequency.</li>
+        </ul>
+        <p>Demand changes with fares, reputation, frequency, satisfaction, season (summer, holidays, spring break), world events, the regional economy, loyalty members, alliance partners, hubs and competitors.</p>
+        <p>Popularity is not profit. A busy route can still lose money if fares are too low or costs too high. Watch each route's profit.</p>
+        <p><strong>Tools:</strong></p>
+        <ul>
+          <li><strong>Scheduling assistant:</strong> recommends aircraft, pilots, frequency, departure times and maintenance windows. Nothing changes until you approve.</li>
+          <li><strong>Auto routes:</strong> builds a whole route plan for your idle aircraft. Choose Most profit, Grow my network or Play it safe. Review the plan, including any slot costs, before applying. You can undo it.</li>
+          <li>Duplicate routes, save templates, change fares in bulk, compare routes and see each route's history. Most changes can be undone.</li>
+        </ul>
+
+        <h3>World Globe</h3>
+        <ul>
+          <li>A 3D Earth with country borders, every airport (coloured by size), your routes (green = profitable, red = losing, blue = new), your aircraft and rival aircraft in flight, plus moving storms.</li>
+          <li>Search airports by name, city, country, IATA or ICAO code. Filter by size, runway or aircraft compatibility.</li>
+          <li>Tap an airport for details, or to start planning a route from it.</li>
+          <li>Tap any aircraft, including rivals, to see its flight number, airline, model, route and status. Follow it with the camera.</li>
+          <li>Show or hide individual rival airlines, or show only one airline's network.</li>
+          <li>The Weather now list shows active storms and the airports they affect.</li>
+        </ul>
+
+        <h3>Airport Management (hubs)</h3>
+        <ul>
+          <li>Your hub dashboard. For each airport see your aircraft, routes, passengers, cargo, costs, revenue, gate use, terminal use, queue times, turnaround time and slots.</li>
+          <li><strong>Bases and hubs.</strong> Open up to six bases and upgrade them: Base → Focus city → Hub → Mega hub. Bigger hubs add connecting passengers to every route from that airport, but cost money every month.</li>
+          <li><strong>Facilities you can build:</strong> terminals (more gates and space), check-in counters, fast-track security, baggage systems, your own ground handling, cargo terminals, cold stores and runway capacity.</li>
+          <li><strong>Congestion.</strong> Every airport has a capacity. When your traffic plus other airlines' traffic gets close to it, the airport becomes congested: more delays, slower turnarounds, longer queues and more lost bags. Invest in facilities or spread your flights.</li>
+        </ul>
+
+        <h3>Airports</h3>
+        <p>Details for every airport: size, runways, location, and your gates and operations there.</p>
+
+        <h3>Airport slots</h3>
+        <ul>
+          <li>At 25 of the world's busiest airports (such as London Heathrow, Tokyo Haneda, New York JFK and LaGuardia) every daily flight needs a slot pair.</li>
+          <li>Your home base comes with a few slots. Routes you flew before slot rules existed keep theirs.</li>
+          <li>Get slots by buying them when they come up for sale, bidding in the monthly auction, or leasing them for six months.</li>
+          <li>Slots you own but don't use for a season are partly taken back. Lease out or sell spares.</li>
+          <li>Sandbox can turn slot rules off.</li>
+        </ul>
+
+        <h3>Cargo &amp; Logistics</h3>
+        <p>A separate freight business.</p>
+        <ul>
+          <li><strong>Seven cargo types:</strong> general freight, express parcels, mail, perishables, industrial equipment, high-value goods and temperature-controlled shipments.</li>
+          <li><strong>Shipments:</strong> one-off loads with a deadline and a penalty if late.</li>
+          <li><strong>Contracts:</strong> long-term deals with weekly volumes, reliability targets and completion bonuses.</li>
+          <li><strong>Requirements:</strong> perishables and medicines need a cold store. Heavy machinery needs a freighter.</li>
+          <li><strong>How cargo is loaded:</strong> every passenger flight carries cargo in the hold space left after bags. Freighters carry their full payload. Contracts and shipments load first, then the open market fills the rest.</li>
+          <li><strong>What limits you:</strong> demand, your warehouse space, and how your rates and reliability compare with the invented rival freight airlines.</li>
+          <li>Set your own rates per cargo type, and build cargo terminals at busy airports.</li>
+        </ul>
+      </section>
+
+      <section id="operations">
+        <div class="sec-header">
+          <span class="sec-num">10</span>
+          <h2>Operations</h2>
+        </div>
+
+        <h3>Operations Center</h3>
+        <p>The control room. Shows airborne, scheduled, delayed, completed and cancelled flights, aircraft availability, pilots on duty, maintenance warnings, fuel alerts, airport closures, weather and on-time performance, with a live map.</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Critical</td>
+                <td>Grounded aircraft, major technical problems, major closures</td>
+              </tr>
+              <tr>
+                <td>High</td>
+                <td>Major delays, missing pilots, cancellations</td>
+              </tr>
+              <tr>
+                <td>Medium</td>
+                <td>Maintenance due, low fuel, crew fatigue</td>
+              </tr>
+              <tr>
+                <td>Low</td>
+                <td>Upcoming departures, reminders</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Fixing problems:</strong> reschedule a flight, swap in a replacement aircraft at the same airport, reassign the pilot, cancel, hold all flights during a closure, track it on the globe, or fly it yourself in Pilot Mode. Suggested fixes always need your approval.</p>
+
+        <h3>Ground Operations</h3>
+        <ul>
+          <li>Turnarounds step by step: deboarding, baggage, cleaning, catering, refuelling, loading and boarding. See your gates and fees at each airport.</li>
+          <li><strong>Investments:</strong> extra gates, ground equipment, lounges, catering, fuel supply deals, fee negotiations, maintenance hangars and gates for large aircraft.</li>
+        </ul>
+
+        <h3>Maintenance</h3>
+        <ul>
+          <li>Aircraft wear with every flight: airframe, engines, landing gear, avionics and cabin.</li>
+          <li>Low condition means more technical delays, higher maintenance costs and more downtime.</li>
+          <li>Below 20% condition, an aircraft is grounded.</li>
+          <li>Schedule A-checks, C-checks (long downtime), engine inspections and overhauls, cabin refreshes and part repairs.</li>
+          <li>Install upgrades: winglets, lightweight seats, Wi-Fi, avionics, cargo bay, APU kits.</li>
+          <li>Maintenance away from one of your hangars costs 30% more.</li>
+          <li>More mechanics mean slower wear and faster checks.</li>
+        </ul>
+
+        <h3>Flight Tracking</h3>
+        <p>Every flight with progress and ETA, plus a globe. Select a flight to follow it and see position, distance left, speed, fuel and pilot, or open it in Pilot Mode.</p>
+
+        <h3>Pilot Mode (Flight Simulator)</h3>
+        <p>Fly your own scheduled or airborne flights in a 2D side view, or take a practice flight.</p>
+        <p><strong>Desktop controls</strong> (can be changed in Settings → Controls):</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>W</kbd> or <kbd>↑</kbd></td>
+                <td>Pitch up</td>
+              </tr>
+              <tr>
+                <td><kbd>S</kbd> or <kbd>↓</kbd></td>
+                <td>Pitch down</td>
+              </tr>
+              <tr>
+                <td><kbd>A</kbd> or <kbd>←</kbd></td>
+                <td>Less throttle</td>
+              </tr>
+              <tr>
+                <td><kbd>D</kbd> or <kbd>→</kbd></td>
+                <td>More throttle</td>
+              </tr>
+              <tr>
+                <td><kbd>Space</kbd></td>
+                <td>Landing gear</td>
+              </tr>
+              <tr>
+                <td><kbd>Shift</kbd></td>
+                <td>Boost</td>
+              </tr>
+              <tr>
+                <td><kbd>B</kbd></td>
+                <td>Brakes</td>
+              </tr>
+              <tr>
+                <td><kbd>P</kbd></td>
+                <td>Pause</td>
+              </tr>
+              <tr>
+                <td><kbd>]</kbd> or <kbd>F</kbd></td>
+                <td>Fast-forward (up to ×256)</td>
+              </tr>
+              <tr>
+                <td><kbd>Z</kbd></td>
+                <td>Autopilot on/off</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Touch:</strong> on-screen buttons. Drag on the left half of the screen to pitch.</p>
+        <p><strong>How to fly a flight:</strong></p>
+        <ol>
+          <li>Full throttle, and rotate (pitch up) at the speed shown.</li>
+          <li>Raise the gear after take-off.</li>
+          <li>Fast-forward. The autopilot flies the climb, cruise and descent, and hands control back at about 200 ft.</li>
+          <li>Follow the glideslope hint, lower the gear, reduce throttle and touch down gently in the yellow zone.</li>
+          <li>Brake to a stop.</li>
+        </ol>
+        <p>Any pitch or throttle input switches the autopilot off. Each aircraft handles differently, and weather adds wind and turbulence.</p>
+        <p>Your landing score (touchdown rate, position, speed, fuel) affects passenger satisfaction, fuel cost, aircraft wear and your pilot's experience. A crash grounds the aircraft and hurts your reputation. Handing control back to the autopilot lets your pilot finish the flight.</p>
+        <p><strong>Pilot career:</strong> every landing is graded A+ to F and saved in your logbook. Landings earn XP (more for real flights, bad weather and night). XP raises your rank from Cadet to Chief Pilot. Ranks unlock challenges: short strips, night arrivals, crosswinds, storms, minimum fuel, and a jumbo jet in a night thunderstorm. A+ landings on real flights slightly improve your reputation.</p>
+      </section>
+
+      <section id="business">
+        <div class="sec-header">
+          <span class="sec-num">11</span>
+          <h2>Business</h2>
+        </div>
+
+        <h3>Finance</h3>
+        <ul>
+          <li>Every money movement is a transaction in the ledger, with date, ID, description, category, amount and links to the flight, aircraft, route or department. All reports are built from these.</li>
+          <li><strong>Dashboard:</strong> cash, assets, liabilities, net worth, revenue, expenses, gross/operating/net profit, margin, cash flow, loans, interest, fleet value, depreciation, valuation and a health rating. Any period: day, week, month, quarter, year, all time or custom dates. Updates live.</li>
+          <li>Revenue and expense tabs break down every category.</li>
+          <li><strong>Flight reports:</strong> passengers by class, fares, every revenue and cost line, profit per passenger, CASK, RASK and load factor.</li>
+          <li><strong>Route, aircraft and staff reports:</strong> lifetime profit, break-even, ROI, depreciation and salaries. Records stay even after you sell an aircraft or close a route.</li>
+          <li><strong>Banking:</strong> apply for loans, see repayment schedules, repay early. Missed payments bring penalties.</li>
+          <li><strong>Tax:</strong> a simulated corporate tax is charged each quarter on taxable profit.</li>
+          <li><strong>Forecast:</strong> projects the next 30 days from your real recent results, with recommendations. It is an estimate.</li>
+          <li>Salaries are paid daily. Flight reports show a share of crew cost for analysis only; it is not charged twice.</li>
+        </ul>
+
+        <h3>Alliances &amp; Partners</h3>
+        <ul>
+          <li>Join Star Alliance, oneworld or SkyTeam. Alliances charge dues, check your standards each month, and can expel you after repeated warnings.</li>
+          <li>Found your own alliance (Career needs 15 aircraft and reputation 50). Invite airlines and set the joining fee and monthly dues. Members pay you and feed you connecting passengers, but leave if the dues are too high for what they get.</li>
+          <li><strong>AI negotiating styles:</strong> each airline is open, selective, protective of its hubs, or a hard bargainer.</li>
+          <li><strong>Offers:</strong> airlines may invite you to join or offer codeshares.</li>
+          <li><strong>Codeshares:</strong> a partner sells seats on your flights. You get connecting passengers and shared revenue at their hubs.</li>
+          <li><strong>Partner agreements:</strong> interline baggage, shared frequent-flyer benefits, shared lounges and joint marketing.</li>
+          <li>Rankings and a 3D member map show how each alliance is doing.</li>
+        </ul>
+
+        <h3>Competitors</h3>
+        <p>107 real-world airlines, such as Emirates, Qatar Airways, American, Delta, United, British Airways, Lufthansa, Singapore Airlines, Ryanair, IndiGo and LATAM. Each starts with its approximate real fleet size and hubs.</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Behaviour</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Premium global</td>
+                <td>Hold fares, compete on service and long-haul</td>
+              </tr>
+              <tr>
+                <td>Full-service network</td>
+                <td>Match your fares</td>
+              </tr>
+              <tr>
+                <td>Low-cost / ultra low-cost</td>
+                <td>Undercut hard, fly short routes many times a day</td>
+              </tr>
+              <tr>
+                <td>Regional</td>
+                <td>Stick to short routes</td>
+              </tr>
+              <tr>
+                <td>Leisure</td>
+                <td>Fly holiday routes, some seasonal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The Competitors page has a market dashboard (rankings, biggest fleets, most destinations, traffic, market share by region, fares), a directory, side-by-side comparison, competition on your routes, an activity feed and a full profile for each airline.</p>
+
+        <h3>Acquisitions &amp; Mergers</h3>
+        <ul>
+          <li><strong>Due diligence:</strong> pay to see a target's finances, debt, fleet by type and age, routes and overlap with yours, staff, union risk and network fit.</li>
+          <li><strong>Negotiate:</strong> make offers, get counter-offers, or watch the owners walk away.</li>
+          <li><strong>Plan the integration:</strong>
+            <ul>
+              <li>Merge the airline into yours, or keep it as a subsidiary under its own brand.</li>
+              <li>Keep or replace management, keep or sell each aircraft, keep or close each route.</li>
+              <li>Move its loyalty members and hubs over, and choose how many jobs to cut.</li>
+            </ul>
+          </li>
+          <li><strong>Close the deal.</strong> The plan shows every cost (price, debt, integration, severance) and a success rating. Poor ratings unsettle staff for months.</li>
+          <li>Subsidiaries keep flying, stop competing with you, and send you their profit every month. AI airlines also buy each other, and struggling ones may ask you to buy them. Career checks that you can afford the whole deal and may need board approval. Sandbox has no limits.</li>
+        </ul>
+
+        <h3>Shares &amp; M&amp;A</h3>
+        <ul>
+          <li><strong>Going public:</strong> once your airline is worth $25M, flies 5 aircraft, made a profit last quarter and has a public image of 40 or more, you can list on the stock market and sell up to 49% of the company.</li>
+          <li>The share price follows your real results. Beating earnings expectations pushes it up; missing them pushes it down. Image matters too.</li>
+          <li>Pay dividends, buy shares back or sell more.</li>
+          <li><strong>Takeovers:</strong> keep more than half the shares and nobody can take you over. Drop below half and a rival may launch a hostile bid. Defend with a poison pill, a shareholder campaign or a friendly stake from a partner. If shareholders accept a bid, the new owner takes 35% of your monthly operating profit until you buy control back.</li>
+        </ul>
+
+        <h3>World Events</h3>
+        <ul>
+          <li><strong>Regional economies:</strong> each region has a slowly changing economy that moves travel demand a few percent up or down.</li>
+          <li>Events have a region, severity, start date and length. Types include fuel price spikes and drops, recessions and booms, tourism booms and slumps, natural disasters, volcanic ash, airspace restrictions, strikes, delivery delays, engine inspection orders, sporting events and holidays (announced ahead), rival expansion, airline bankruptcies, new regulations and taxes.</li>
+          <li><strong>Decisions:</strong> when an event hits your network you often choose a response, such as hedging fuel, adding a surcharge, cutting capacity, offering discounts, looking after stranded passengers, or paying to keep flights moving during a strike.</li>
+          <li>See upcoming, active and completed events. Set how often events happen and how hard they hit. Sandbox can trigger any event.</li>
+        </ul>
+
+        <h3>Research</h3>
+        <p>Research six areas: engine technology, fuel efficiency, passenger services, maintenance, flight operations and business management. One project runs at a time. Each finished project gives a lasting bonus.</p>
+
+        <h3>PR &amp; Legal</h3>
+        <ul>
+          <li>Your <strong>public image</strong> (how the press and social media see you) sits next to your reputation. A good image slowly lifts reputation, which brings passengers. A bad image drags it down.</li>
+          <li><strong>Crises.</strong> Stories break without warning: viral stranded passengers, lost luggage, overbooking, food poisoning, data leaks, strikes, or a whistleblower about a worn aircraft. Delays, cancellations, high fares, tired pilots, staff cuts and poor maintenance make them more likely. Your choices:
+            <ul>
+              <li>Let your PR team handle it.</li>
+              <li>Apologise.</li>
+              <li>Apologise and compensate.</li>
+              <li>Deny it. This can work, but backfires badly if it fails.</li>
+              <li>Say nothing.</li>
+            </ul>
+            Bad answers can turn into lawsuits.
+          </li>
+          <li><strong>Rivalries.</strong> Airlines you compete with build up "heat". They may run attack ads, mock you in the press, poach your pilots, or sue you (for example for predatory pricing, or for copying their name or code). You can fire back, take the high road, run counter-campaigns, run your own attack ads (which risks a defamation suit) or make peace.</li>
+          <li>Lawsuits go through filing, discovery and trial before the verdict. The other side may offer to settle, and you can propose your own amount. Choose a tactic: Aggressive, Standard or Look for a deal. Gather evidence once per stage. If you lose, you have 10 days to appeal. You can countersue, and you can sue rivals when you have real grounds, such as fares dumped below cost on your routes, false ad claims or staff poaching.</li>
+          <li><strong>Your teams.</strong> Sign a law firm on retainer (five tiers) and hire in-house lawyers who specialise in competition, employment, consumer, regulatory, trademark or defamation law, plus a General Counsel. Sign a PR agency and hire press officers, social media managers, crisis managers and a Head of Communications. Without a legal team, every case uses expensive outside lawyers.</li>
+          <li><strong>Regulators</strong> investigate real problems: worn aircraft, exhausted pilots, many cancellations or extreme fares. Cooperate, do the minimum, or fight. The ruling looks at your airline when the audit ends, so fixing the problem in time can clear you.</li>
+          <li><strong>Media.</strong> Give interviews and hold a press conference every three weeks. Honest answers usually work. Bold claims only work when they are true. A good press conference can end a running crisis.</li>
+          <li>Sponsorships of invented teams and events raise your image over time. If a partner has a scandal, you can leave for free within 14 days.</li>
+          <li><strong>Crisis playbook.</strong> Set standing orders for viral stories, serious crises and rival attacks, so the game answers for you without pausing.</li>
+          <li><strong>Newsroom.</strong> Simulated drama between other airlines: fare wars, slot fights, ad wars, poaching and court cases, with real in-game effects on them.</li>
+        </ul>
+      </section>
+
+      <section id="system">
+        <div class="sec-header">
+          <span class="sec-num">12</span>
+          <h2>System</h2>
+        </div>
+
+        <h3>Notifications</h3>
+        <ul>
+          <li>Notifications cover maintenance, low fuel, fatigue, unprofitable routes, delays, demand spikes, unlocks, low cash, idle aircraft, opportunities and more.</li>
+          <li><strong>11 categories:</strong> Finance, Operations, Fleet, People, Commercial, Market, Events, PR, Legal, Research and Scenario.</li>
+          <li><strong>4 priorities:</strong> Critical, High, Medium and Low.</li>
+          <li>For each category and priority, choose whether you receive it at all and whether it pops up.</li>
+          <li>A master switch turns all pop-ups off. "Quiet" mode pops up only critical and high alerts.</li>
+          <li>Real crises always get through, so you never miss something that needs an answer.</li>
+        </ul>
+
+        <h3>Settings</h3>
+        <ul>
+          <li><strong>Game:</strong> difficulty-related rules, crisis pausing, slot rules (Sandbox), event frequency and severity, rival traffic density.</li>
+          <li><strong>Saves:</strong> save, load, back up, export and import.</li>
+          <li><strong>Graphics:</strong> quality level and Optimized mode.</li>
+          <li><strong>Controls:</strong> rebind Pilot Mode keys.</li>
+          <li><strong>Guide:</strong> the full in-game guide.</li>
+        </ul>
+      </section>
+
+      <section id="weather">
+        <div class="sec-header">
+          <span class="sec-num">13</span>
+          <h2>Weather</h2>
+        </div>
+        <p>Weather systems move across the globe in game time:</p>
+        <ul>
+          <li>Typhoons in the western Pacific and hurricanes in the Atlantic, in their seasons.</li>
+          <li>Sandstorms over deserts.</li>
+          <li>Winter storms at high latitudes in winter.</li>
+          <li>Monsoon rain in South Asia.</li>
+          <li>Fog at individual airports.</li>
+        </ul>
+        <p>Storms delay flights at every airport they cover, and the worst ones close airports until they pass. Watch them on the World Globe and in the Weather now list. In Pilot Mode, weather adds wind and turbulence.</p>
+      </section>
+
+      <section id="scenarios-and-medals">
+        <div class="sec-header">
+          <span class="sec-num">14</span>
+          <h2>Scenarios and medals</h2>
+        </div>
+        <p>Start a scenario from Scenarios on the title screen, or from Campaigns &amp; Challenges in the game.</p>
+        <p>17 scenarios in 3 chapters:</p>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Chapter 1</th>
+                <th>Chapter 2</th>
+                <th>Chapter 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Low-cost revolution</td>
+                <td>Rescue mission</td>
+                <td>Wall Street dream</td>
+              </tr>
+              <tr>
+                <td>Island hopper</td>
+                <td>Desert hub</td>
+                <td>Storm season</td>
+              </tr>
+              <tr>
+                <td>Start a regional airline</td>
+                <td>Fuel shock</td>
+                <td>The takeover artist</td>
+              </tr>
+              <tr>
+                <td>Low-cost carrier</td>
+                <td>Join the club</td>
+                <td>Rule the region</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>International hub</td>
+                <td>David and Goliath</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Financial crisis</td>
+                <td>Premium long-haul</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Cargo network</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Each scenario has starting conditions, goals, a time limit, a difficulty rating, a medal and a performance score out of 1000.</li>
+          <li><strong>Medals:</strong> finish within half the time for gold, three quarters for silver, before the deadline for bronze.</li>
+          <li>Medals unlock later chapters and earn campaign points. Spend points on optional rewards for new scenarios.</li>
+          <li>After finishing, you can keep playing as a normal career.</li>
+          <li>Your history and best scores are saved on your device.</li>
+          <li>Normal Career and Sandbox games never have forced goals.</li>
+        </ul>
+      </section>
+
+      <section id="saving-and-devices">
+        <div class="sec-header">
+          <span class="sec-num">15</span>
+          <h2>Saving and devices</h2>
+        </div>
+
+        <h3>Saving</h3>
+        <ul>
+          <li>The game autosaves every 90 seconds and when you leave the tab, into a separate autosave slot for each mode.</li>
+          <li>Save manually in Settings → Saves. There are three slots per mode. Overwriting asks first and keeps a backup you can restore.</li>
+          <li>Export a save to a file and import it on another device or browser.</li>
+          <li>Saves live in your browser's storage. They survive refreshing and closing the game, but clearing your browser data deletes them. Export a backup now and then.</li>
+          <li>Saves from older versions of the game upgrade automatically. Your airline is never reset.</li>
+        </ul>
+
+        <h3>Graphics and performance</h3>
+        <ul>
+          <li><strong>Quality levels:</strong> Low, Medium, High, Ultra.</li>
+          <li><strong>Optimized mode</strong> for weak devices: half-resolution 3D at 30 fps, simpler models, lighter globe, fewer effects and no interface animations.</li>
+          <li>Lower settings save battery on phones.</li>
+        </ul>
+
+        <h3>Devices</h3>
+        <ul>
+          <li>Works on desktop, tablet and phone, in portrait or landscape.</li>
+          <li>On small screens, tap Menu in the bottom bar.</li>
+          <li>All 3D views support drag to rotate, pinch to zoom and tap to select.</li>
+          <li>Pilot Mode shows on-screen controls on touch devices.</li>
+        </ul>
+      </section>
+
+      <section id="strategy-tips">
+        <div class="sec-header">
+          <span class="sec-num">16</span>
+          <h2>Strategy tips</h2>
+        </div>
+
+        <h3>Early game</h3>
+        <ul>
+          <li>Start with short, busy routes from your home airport. The route wizard's profit estimate is your best friend.</li>
+          <li>Hire a reserve pilot early so flights don't get stuck.</li>
+          <li>Don't over-expand. Keep at least a few weeks of costs in cash.</li>
+          <li>Leasing gets you aircraft without a big upfront payment. Use it to grow faster, but watch the monthly bills.</li>
+        </ul>
+
+        <h3>Pricing</h3>
+        <ul>
+          <li>High load factor (seats filled) on a route means you can raise fares or add flights.</li>
+          <li>Low load factor means fares are too high, there's too much competition, or the route is too big for your aircraft.</li>
+          <li>Low-cost rivals will undercut you. Compete on service and frequency instead of a price war you can't win.</li>
+        </ul>
+
+        <h3>Growth</h3>
+        <ul>
+          <li>Turn your busiest airport into a hub. Hubs add connecting passengers to every route there.</li>
+          <li>Join an alliance or sign codeshares for extra connecting traffic.</li>
+          <li>Launch a loyalty programme once you have steady traffic. It raises demand on every route.</li>
+          <li>Cargo is extra income from space you're already flying. Accept contracts that match your routes.</li>
+        </ul>
+
+        <h3>Keeping things running</h3>
+        <ul>
+          <li>Schedule maintenance before aircraft get worn. Grounded aircraft earn nothing.</li>
+          <li>Watch congestion at busy airports and invest in facilities.</li>
+          <li>Pay cabin crew fairly to avoid strikes.</li>
+          <li>Answer crises honestly. Denying something that's true is the fastest way to a lawsuit.</li>
+        </ul>
+
+        <h3>Late game</h3>
+        <ul>
+          <li>Hire executives to automate routine work.</li>
+          <li>Pick a clear company strategy and stick with it.</li>
+          <li>Buy struggling rivals to grow fast, but plan the integration carefully.</li>
+          <li>Go public to raise cash, but keep more than 50% of the shares to stay safe from takeovers.</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <div class="sec-header">
+          <span class="sec-num">17</span>
+          <h2>FAQ and troubleshooting</h2>
+        </div>
+
+        <h3>My aircraft isn't flying.</h3>
+        <p>Check that it has a route, a pilot rated for its level, enough condition (above 20%), and isn't in maintenance. Also check the pilot hasn't hit the 60-hour limit with no reserve available.</p>
+
+        <h3>I can't assign an aircraft to a route.</h3>
+        <p>The route is longer than the aircraft's operational range, or one of the runways is too short.</p>
+
+        <h3>I can't buy a bigger aircraft.</h3>
+        <p>In Career, aircraft unlock with your company level. Carry more passengers and cargo to level up. Very large purchases may also need board approval.</p>
+
+        <h3>My route is popular but loses money.</h3>
+        <p>Raise fares, use a more efficient aircraft, or reduce frequency. Check the flight report to see which costs are highest.</p>
+
+        <h3>Why are my flights delayed?</h3>
+        <p>Common causes: worn aircraft, tired pilots, storms, congested airports, strikes, world events, or slow turnarounds (too few ground crew, high cleaning standards).</p>
+
+        <h3>The bank refused my loan.</h3>
+        <p>Your credit rating is too low. Make a profit, build up cash and pay down debt to improve it.</p>
+
+        <h3>I'm getting too many notifications.</h3>
+        <p>Go to Notifications and turn off categories or pop-ups, or use Quiet mode.</p>
+
+        <h3>My cash is negative. Am I bankrupt?</h3>
+        <p>Not yet. You have 14 days to get back above zero. Close losing routes, return leased aircraft, sell aircraft or take a loan.</p>
+
+        <h3>I lost my save.</h3>
+        <p>Saves are stored in your browser. If you cleared browser data, they're gone. Export backups regularly in Settings → Saves.</p>
+
+        <h3>The game runs slowly.</h3>
+        <p>Lower the graphics quality or turn on Optimized mode in Settings, and reduce rival traffic on the globe.</p>
+      </section>
+
+      <section id="glossary">
+        <div class="sec-header">
+          <span class="sec-num">18</span>
+          <h2>Glossary</h2>
+        </div>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Load factor</td>
+                <td>Share of seats filled with paying passengers</td>
+              </tr>
+              <tr>
+                <td>CASK</td>
+                <td>Cost per available seat-kilometre</td>
+              </tr>
+              <tr>
+                <td>RASK</td>
+                <td>Revenue per available seat-kilometre</td>
+              </tr>
+              <tr>
+                <td>Yield</td>
+                <td>Average revenue per passenger-kilometre</td>
+              </tr>
+              <tr>
+                <td>Frequency</td>
+                <td>Flights per day on a route, each way</td>
+              </tr>
+              <tr>
+                <td>Turnaround</td>
+                <td>Time on the ground between landing and the next take-off</td>
+              </tr>
+              <tr>
+                <td>Type rating</td>
+                <td>The highest aircraft level a pilot may fly</td>
+              </tr>
+              <tr>
+                <td>Operational range</td>
+                <td>How far an aircraft can fly with fuel reserves</td>
+              </tr>
+              <tr>
+                <td>Slot pair</td>
+                <td>Permission to land and take off once per day at a busy airport</td>
+              </tr>
+              <tr>
+                <td>Hub</td>
+                <td>An airport where you connect many routes</td>
+              </tr>
+              <tr>
+                <td>Codeshare</td>
+                <td>A partner sells seats on your flights under its code</td>
+              </tr>
+              <tr>
+                <td>Interline</td>
+                <td>Bags checked through between partner airlines</td>
+              </tr>
+              <tr>
+                <td>Dry lease</td>
+                <td>Aircraft only; you provide crew and maintenance</td>
+              </tr>
+              <tr>
+                <td>Wet lease</td>
+                <td>Aircraft with crew, maintenance and insurance</td>
+              </tr>
+              <tr>
+                <td>A-check / C-check</td>
+                <td>Light and heavy maintenance inspections</td>
+              </tr>
+              <tr>
+                <td>Due diligence</td>
+                <td>Investigating a company before buying it</td>
+              </tr>
+              <tr>
+                <td>Subsidiary</td>
+                <td>A company you own that keeps its own brand</td>
+              </tr>
+              <tr>
+                <td>Reputation</td>
+                <td>How passengers rate your airline, from 0 to 100</td>
+              </tr>
+              <tr>
+                <td>Public image</td>
+                <td>How the press and social media see you</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="real-vs-simulated">
+        <div class="sec-header">
+          <span class="sec-num">19</span>
+          <h2>What is real and what is simulated</h2>
+        </div>
+
+        <h3>Real-world reference data:</h3>
+        <ul>
+          <li>Aircraft specifications (seats, range, speed, fuel, engines, runway, size) are approximate published figures.</li>
+          <li>Airports, their locations and codes.</li>
+          <li>Airline names, codes, home countries, hubs, alliances, aircraft types and approximate fleet sizes (around 2024).</li>
+          <li>Alliances (Star Alliance, oneworld, SkyTeam) and their members.</li>
+        </ul>
+
+        <h3>Simulated (made up by the game):</h3>
+        <ul>
+          <li>All prices, costs, fares, demand and finances.</li>
+          <li>Every flight, schedule and position. Nothing is live data.</li>
+          <li>All rival behaviour, deals, mergers, lawsuits and drama, including storylines involving real airlines. These are fictional.</li>
+          <li>News, reviews, reviewers, law firms, PR agencies, sponsors, lessors, freight airlines and board members are invented.</li>
+          <li>World events and economies.</li>
+        </ul>
+
+        <h3>Visuals:</h3>
+        <ul>
+          <li>3D aircraft models are built from each aircraft's real dimensions and layout. They are representative, not exact manufacturer models.</li>
+          <li>Logos and liveries are original designs. Rival airline visuals use their brand colours but are not official artwork.</li>
+        </ul>
+
+        <p>Airline Tycoon 2 is not affiliated with or endorsed by any airline, alliance, airport or aircraft manufacturer.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Theme handling
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const themeText = document.getElementById("themeText");
+    const themeDot = document.getElementById("themeDot");
+
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("at2-manual-theme", theme);
+      if (theme === "dark") {
+        themeText.textContent = "Light";
+        themeDot.style.color = "#e86f52";
+      } else {
+        themeText.textContent = "Dark";
+        themeDot.style.color = "#c84b31";
+      }
+    }
+
+    const saved = localStorage.getItem("at2-manual-theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(saved || (systemDark ? "dark" : "light"));
+
+    themeBtn.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Scroll reveal animations
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -40px 0px" }
+    );
+    sections.forEach((sec) => revealObserver.observe(sec));
+
+    // Active section scrollspy + top reading progress bar
+    const navLinks = Array.from(document.querySelectorAll("#tocList a"));
+    const tocWrap = document.getElementById("tocWrap");
+    const progressFill = document.getElementById("progressFill");
+
+    function highlightSection(id) {
+      sections.forEach((sec) => {
+        sec.classList.toggle("current-section", sec.id === id);
+      });
+
+      navLinks.forEach((link) => {
+        const match = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", match);
+        if (match && tocWrap) {
+          link.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      });
+    }
+
+    function onScroll() {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+
+      const trigger = scrollTop + 150;
+      let activeId = sections[0].id;
+
+      for (const sec of sections) {
+        if (sec.offsetTop <= trigger) {
+          activeId = sec.id;
+        } else {
+          break;
+        }
+      }
+
+      if (window.innerHeight + scrollTop >= document.body.offsetHeight - 40) {
+        activeId = sections[sections.length - 1].id;
+      }
+
+      highlightSection(activeId);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("load", onScroll);
+    onScroll();
+  </script>
+</body>
+</html>
